@@ -1,0 +1,29 @@
+<div class="page-header">
+  <h1 class="page-title">All Tweets</h1>
+  <%= link_to "+ New Tweet", new_post_path, class: "btn btn--primary" %>
+</div>
+
+<% if @posts.empty? %>
+  <div class="empty-state">
+    <span class="empty-state__icon">🐦</span>
+    <p class="empty-state__text">No tweets yet. Be the first to post!</p>
+    <%= link_to "Post your first tweet", new_post_path, class: "btn btn--primary" %>
+  </div>
+<% else %>
+  <div class="tweets-list">
+    <% @posts.each do |post| %>
+      <article class="tweet-card">
+        <div class="tweet-card__body">
+          <p class="tweet-card__content"><%= post.content %></p>
+          <time class="tweet-card__time"><%= post.created_at.strftime("%B %d, %Y at %H:%M") %></time>
+        </div>
+        <div class="tweet-card__actions">
+          <%= link_to "Edit", edit_post_path(post), class: "btn btn--secondary btn--sm" %>
+          <%= link_to "Delete", post_path(post), method: :delete,
+              data: { confirm: "Delete this tweet?" },
+              class: "btn btn--danger btn--sm" %>
+        </div>
+      </article>
+    <% end %>
+  </div>
+<% end %>

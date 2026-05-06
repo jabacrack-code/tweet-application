@@ -1,0 +1,28 @@
+<%= form_with(model: post, local: true, class: "tweet-form") do |f| %>
+
+  <% if post.errors.any? %>
+    <div class="error-box">
+      <h2 class="error-box__title">
+        <%= pluralize(post.errors.count, "error") %> prevented this tweet from being saved:
+      </h2>
+      <ul class="error-box__list">
+        <% post.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="form-group">
+    <%= f.label :content, "What's happening?", class: "form-label" %>
+    <%= f.text_area :content, class: "form-textarea", rows: 4,
+        maxlength: 140,
+        placeholder: "Share your thoughts... (max 140 characters)" %>
+    <span class="char-hint">Up to 140 characters</span>
+  </div>
+
+  <div class="form-actions">
+    <%= f.submit post.new_record? ? "Post Tweet" : "Update Tweet", class: "btn btn--primary" %>
+  </div>
+
+<% end %>
